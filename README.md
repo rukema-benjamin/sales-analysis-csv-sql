@@ -1,58 +1,72 @@
 #  Sales Data Analysis Project (CSV + SQL)
 
-## Project Overview
-This project analyzes sales data using **CSV, Excel concepts, and SQL queries**.  
-It focuses on understanding business performance through data aggregation and analysis.
+##  Project Overview
+This project demonstrates a complete sales data analysis workflow using CSV data, SQL database design, and advanced SQL queries.  
+It focuses on extracting business insights using real-world data analysis techniques.
 
 ---
 
-## Dataset
-- Source: CSV file (sales.csv)
-- Columns:
-  - order_id
-  - product
-  - category
-  - region
-  - quantity
-  - price
-  - date
+## Dataset Description
+The dataset simulates a sales system containing:
+- Order information
+- Product details
+- Customer regions
+- Quantity and pricing data
+- Transaction dates
+
+### Columns:
+- order_id
+- product
+- category
+- region
+- quantity
+- price
+- date
 
 ---
 
 ## Tools Used
-- SQLite (Database)
-- SQL (Data Analysis)
-- CSV (Data source)
+- SQLite
+- SQL
+- CSV
+- DB Browser for SQLite
 
 ---
 
-##  Key SQL Skills Demonstrated
+##  SQL Skills Demonstrated
 
-✔ SELECT queries  
-✔ SUM (Revenue calculation)  
-✔ AVG (Average order value)  
-✔ COUNT (Order frequency)  
-✔ GROUP BY (Category & region analysis)  
-✔ HAVING (Filtering grouped data)  
-✔ ORDER BY (Ranking results)
+### Basic SQL
+✔ SELECT  
+✔ SUM, AVG, COUNT  
+✔ GROUP BY  
+✔ ORDER BY  
+✔ HAVING  
 
----
-
-## Key Insights
-
-- Total revenue was calculated using quantity × price  
-- Electronics category generates high revenue  
-- Some products perform better in specific regions  
-- Top-selling products were identified using ranking queries  
+### Advanced SQL
+✔ JOIN  
+✔ Subqueries  
+✔ CASE statements  
 
 ---
 
-##  Example Queries
+## Example Queries
 
+### JOIN
 ```sql
-SELECT product, SUM(quantity * price) AS revenue
-FROM sales
-GROUP BY product
-ORDER BY revenue DESC;
+SELECT s.order_id, s.product, c.name, s.region
+FROM sales s
+JOIN customers c
+ON s.region = c.region;
 
-Author : Benjamin 
+SELECT product,
+SUM(quantity * price) AS revenue,
+CASE
+    WHEN SUM(quantity * price) >= 2000 THEN 'High'
+    WHEN SUM(quantity * price) >= 1000 THEN 'Medium'
+    ELSE 'Low'
+END AS performance
+FROM sales
+GROUP BY product;
+
+
+Author : Benjamin
