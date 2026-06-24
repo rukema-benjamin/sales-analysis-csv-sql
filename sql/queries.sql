@@ -47,3 +47,51 @@ FROM sales;
 SELECT category, COUNT(*) AS total_orders
 FROM sales
 GROUP BY category;
+
+-- JOIN: Sales with Customers
+SELECT 
+    s.order_id,
+    s.product,
+    s.quantity,
+    s.price,
+    c.name AS customer_name,
+    c.region
+FROM sales s
+JOIN customers c
+ON s.region = c.region;
+
+-- Subquery: Products above average revenue
+SELECT product, revenue
+FROM (
+    SELECT product, SUM(quantity * price) AS revenue
+    FROM sales
+    GROUP BY product
+)
+WHERE revenue > (
+    SELECT AVG(quantity * price) FROM sales
+);
+
+-- CASE: Product performance classification
+SELECT 
+    product,
+    SUM(quantity * price) AS revenue,
+    CASE
+        WHEN SUM(quantity * price) >= 2000 THEN 'High Performer'
+        WHEN SUM(quantity * price) >= 1000 THEN 'Medium Performer'
+        ELSE 'Low Performer'
+    END AS performance_level
+FROM sales
+GROUP BY product;
+
+-- CASE: Region performance
+SELECT 
+    region,
+    SUM(quantity * price) AS revenue,
+    CASE
+        WHEN SUM(quantity * price) > 3000 THEN 'Excellent'
+        WHEN SUM(quantity * price) > 1500 THEN 'Good'
+        ELSE 'Weak'
+    END AS region_status
+FROM sales
+GROUP BY region;
+
